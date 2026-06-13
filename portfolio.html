@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ugwu Donald — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d14;
+      --bg2: #13131f;
+      --bg3: #1a1a2e;
+      --accent: #e94560;
+      --accent2: #533483;
+      --text: #e2e2e2;
+      --muted: #888;
+      --border: rgba(255,255,255,0.08);
+      --card: #16213e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      background: rgba(13,13,20,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* SECTIONS */
+    section { padding: 5rem 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(83,52,131,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(233,69,96,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-name span { color: var(--accent); }
+
+    .hero-title {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      color: #aaa;
+      margin-bottom: 2.5rem;
+      font-size: 15px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg2);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* SECTION HEADINGS */
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text { color: #aaa; font-size: 15px; }
+    .about-text p + p { margin-top: 1rem; }
+
+    .info-list { list-style: none; }
+    .info-list li {
+      display: flex;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-key { color: var(--muted); min-width: 100px; font-family: 'JetBrains Mono', monospace; font-size: 12px; padding-top: 2px; }
+    .info-val { color: var(--text); }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .skill-card h3 {
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: #aaa;
+    }
+
+    /* PROJECT */
+    #project { background: var(--bg2); }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .project-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-card p {
+      color: #aaa;
+      font-size: 15px;
+      margin-bottom: 1.5rem;
+    }
+
+    .pipeline-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin: 1.5rem 0;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-left: 2px solid var(--border);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .pipeline-step::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+    }
+
+    .pipeline-step:first-child::before { background: var(--accent); }
+    .pipeline-step:last-child::before { background: #1d9e75; }
+
+    .step-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .step-desc { font-size: 13px; color: var(--muted); }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-pill {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: #aaa;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-visual {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      min-width: 180px;
+      text-align: center;
+    }
+
+    .calc-preview {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .calc-screen {
+      background: #0f3460;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 18px;
+      color: var(--text);
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .calc-btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .c-btn {
+      background: #1a1a2e;
+      border-radius: 4px;
+      padding: 6px 4px;
+      font-size: 10px;
+      color: #aaa;
+      text-align: center;
+    }
+    .c-btn.op { background: var(--accent); color: #fff; }
+    .c-btn.ac { background: var(--accent2); color: #fff; }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .contact-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    .contact-card h4 {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .contact-card p { font-size: 14px; color: var(--text); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand">donald.dev</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html" style="color: #e94560;">Calculator ↗</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <p class="hero-eyebrow">Software Engineer</p>
+      <h1 class="hero-name">Ugwu <span>Donald</span></h1>
+      <p class="hero-title">400 Level · BSc Software Engineering · Veritas University, Abuja</p>
+      <p class="hero-desc">
+        I build reliable software systems — from clean backend APIs to automated deployment pipelines.
+        Currently exploring DevOps practices and CI/CD automation as part of my final year studies.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">Node.js</span>
+        <span class="badge">Java</span>
+        <span class="badge">Docker</span>
+        <span class="badge">GitHub Actions</span>
+        <span class="badge">Spring Boot</span>
+        <span class="badge">REST APIs</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#project" class="btn-primary">View CA Project →</a>
+        <a href="index.html" class="btn-outline">Open Calculator ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label">About me</p>
+      <h2 class="section-title">Who I am</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I am a 400-level Software Engineering student at Veritas University, Abuja,
+            passionate about building systems that are not just functional but maintainable,
+            testable, and automated.
+          </p>
+          <p>
+            My interest lies at the intersection of backend development and DevOps — writing
+            clean code, containerising applications with Docker, and wiring up CI/CD pipelines
+            that test and deploy automatically on every push.
+          </p>
+          <p>
+            This portfolio was itself deployed automatically using the same GitHub Actions
+            pipeline powering my VUNA-Calc CA project.
+          </p>
+        </div>
+        <ul class="info-list">
+          <li><span class="info-key">name</span><span class="info-val">Ugwu Donald</span></li>
+          <li><span class="info-key">mat_no</span><span class="info-val">VUG/SEN/22/8286</span></li>
+          <li><span class="info-key">level</span><span class="info-val">400 Level</span></li>
+          <li><span class="info-key">programme</span><span class="info-val">BSc Software Engineering</span></li>
+          <li><span class="info-key">university</span><span class="info-val">Veritas University, Abuja</span></li>
+          <li><span class="info-key">course</span><span class="info-val">SEN 482 — DevOps</span></li>
+          <li><span class="info-key">domain</span><span class="info-val">donald.vudse26.cloud</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <p class="section-label">Technical skills</p>
+      <h2 class="section-title">What I work with</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Backend</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">JPA</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>DevOps</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">CI/CD</span>
+            <span class="skill-tag">FTP Deploy</span>
+            <span class="skill-tag">Linux</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Frontend</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Responsive</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Testing & Tools</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Jest</span>
+            <span class="skill-tag">ESLint</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Postman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section id="project">
+    <div class="container">
+      <p class="section-label">CA Project · SEN 482</p>
+      <h2 class="section-title">VUNA-Calc</h2>
+      <div class="project-card">
+        <div>
+          <p class="project-tag">Continuous Assessment · 30 Marks</p>
+          <h3>A calculator with a full CI/CD pipeline</h3>
+          <p>
+            VUNA-Calc is a stripped browser calculator built with vanilla JavaScript,
+            fully tested with Jest, linted with ESLint, containerised with Docker,
+            and deployed automatically to this subdomain on every git push via GitHub Actions.
+          </p>
+
+          <div class="pipeline-steps">
+            <div class="pipeline-step">
+              <div>
+                <div class="step-name">Lint &amp; Test</div>
+                <div class="step-desc">ESLint + Jest with coverage thresholds</div>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div>
+                <div class="step-name">Docker Build &amp; Push</div>
+                <div class="step-desc">Multi-stage image pushed to Docker Hub</div>
+              </div>
+            </div>
+            <div class="pipeline-step">
+              <div>
+                <div class="step-name">FTP Deploy</div>
+                <div class="step-desc">dist/ uploaded to donald.vudse26.cloud</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-stack" style="margin-top: 1.5rem;">
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Jest</span>
+            <span class="tech-pill">ESLint</span>
+            <span class="tech-pill">Docker</span>
+            <span class="tech-pill">GitHub Actions</span>
+            <span class="tech-pill">nginx</span>
+            <span class="tech-pill">CyberPanel</span>
+            <span class="tech-pill">FTP</span>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <a href="index.html" class="btn-primary">Launch Calculator →</a>
+          </div>
+        </div>
+
+        <div class="project-visual">
+          <div class="calc-screen">12.5%</div>
+          <div class="calc-btns">
+            <div class="c-btn ac">AC</div>
+            <div class="c-btn ac">CE</div>
+            <div class="c-btn ac">%</div>
+            <div class="c-btn op">÷</div>
+            <div class="c-btn">7</div>
+            <div class="c-btn">8</div>
+            <div class="c-btn">9</div>
+            <div class="c-btn op">×</div>
+            <div class="c-btn">4</div>
+            <div class="c-btn">5</div>
+            <div class="c-btn">6</div>
+            <div class="c-btn op">−</div>
+            <div class="c-btn">1</div>
+            <div class="c-btn">2</div>
+            <div class="c-btn">3</div>
+            <div class="c-btn op">+</div>
+            <div class="c-btn">0</div>
+            <div class="c-btn">.</div>
+            <div class="c-btn op" style="grid-column: span 2;">=</div>
+          </div>
+          <p style="font-size: 11px; color: var(--muted); margin-top: 10px;">donald.vudse26.cloud</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Get in touch</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="icon">✉</div>
+          <h4>email</h4>
+          <p>ugwudonald@veritas.edu.ng</p>
+        </div>
+        <div class="contact-card">
+          <div class="icon">🎓</div>
+          <h4>mat number</h4>
+          <p>VUG/SEN/22/8286</p>
+        </div>
+        <div class="contact-card">
+          <div class="icon">🌐</div>
+          <h4>live site</h4>
+          <p>donald.vudse26.cloud</p>
+        </div>
+        <div class="contact-card">
+          <div class="icon">🐳</div>
+          <h4>docker hub</h4>
+          <p>hub.docker.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Ugwu Donald · VUG/SEN/22/8286 · SEN 482 DevOps · Veritas University Abuja · 2025</p>
+  </footer>
+
+</body>
+</html>
